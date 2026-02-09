@@ -1,0 +1,183 @@
+:root {
+    --bg-color: #0f172a;
+    --calc-bg: #1e293b;
+    --btn-bg: #334155;
+    --btn-hover: #475569;
+    --btn-active: #64748b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-op: #3b82f6; /* Blue for operators */
+    --accent-op-hover: #2563eb;
+    --accent-equal: #10b981; /* Emerald for equals */
+    --accent-equal-hover: #059669;
+    --accent-clear: #ef4444; /* Red for clear */
+    --accent-clear-hover: #dc2626;
+    
+    --font-main: 'Outfit', sans-serif;
+    --shadow-soft: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-strong: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+}
+
+.calculator-container {
+    padding: 20px;
+}
+
+.calculator {
+    background-color: var(--calc-bg);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow-strong);
+    width: 100%;
+    max-width: 350px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.display {
+    background-color: #020617;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    min-height: 100px;
+    word-break: break-all;
+    word-wrap: break-word;
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+.previous-operand {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    min-height: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.current-operand {
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.btn {
+    appearance: none;
+    border: none;
+    outline: none;
+    background-color: var(--btn-bg);
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-family: var(--font-main);
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    background-color: var(--btn-active);
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+.op-btn {
+    background-color: var(--accent-op);
+    font-weight: 600;
+}
+
+.op-btn:hover {
+    background-color: var(--accent-op-hover);
+}
+
+.equal-btn {
+    background-color: var(--accent-equal);
+    font-weight: 600;
+}
+
+.equal-btn:hover {
+    background-color: var(--accent-equal-hover);
+}
+
+.func-btn[data-action="clear"] {
+    background-color: var(--accent-clear);
+    color: white;
+}
+
+.func-btn[data-action="clear"]:hover {
+    background-color: var(--accent-clear-hover);
+}
+
+.func-btn[data-action="delete"] {
+    background-color: #64748b;
+}
+
+.func-btn[data-action="delete"]:hover {
+    background-color: #475569;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .calculator {
+        padding: 20px;
+        width: 100%;
+        border-radius: 0;
+        height: 100vh; /* Full screen on very small/old phones if desired, or just fit */
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .display {
+        flex-grow: 1;
+        margin-bottom: 20px;
+    }
+
+    .buttons-grid {
+        flex-grow: 2;
+        gap: 10px;
+    }
+    
+    .btn {
+        font-size: 1.25rem;
+        border-radius: 10px;
+    }
+}
